@@ -1,0 +1,584 @@
+{
+  "info": {
+    "_postman_id": "message-router-service",
+    "name": "Message Router Service - Content-Based Router",
+    "description": "Testes completos para o microserviço de roteamento de mensagens baseado em conteúdo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. System & Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/info",
+              "host": ["{{base_url}}"],
+              "path": ["info"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/statistics",
+              "host": ["{{base_url}}"],
+              "path": ["statistics"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Routes Management",
+      "item": [
+        {
+          "name": "Create Route - High Priority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"High Priority Orders\",\n  \"condition\": \"priority\",\n  \"expectedValue\": \"HIGH\",\n  \"destination\": \"SYSTEM_A\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": ["{{base_url}}"],
+              "path": ["routes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Route - Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"Invoices to Database\",\n  \"condition\": \"messageType\",\n  \"expectedValue\": \"INVOICE\",\n  \"destination\": \"DATABASE\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": ["{{base_url}}"],
+              "path": ["routes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Route - Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"Payments to System B\",\n  \"condition\": \"messageType\",\n  \"expectedValue\": \"PAYMENT\",\n  \"destination\": \"SYSTEM_B\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": ["{{base_url}}"],
+              "path": ["routes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Route - Custom",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"Custom Route\",\n  \"condition\": \"priority\",\n  \"expectedValue\": \"MEDIUM\",\n  \"destination\": \"QUEUE\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": ["{{base_url}}"],
+              "path": ["routes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": ["{{base_url}}"],
+              "path": ["routes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Active Routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/active",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "active"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Route by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/1",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Route",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"Updated Route Name\",\n  \"condition\": \"priority\",\n  \"expectedValue\": \"MEDIUM\",\n  \"destination\": \"DATABASE\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes/1",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Route Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/1/toggle",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "1", "toggle"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Routes by Condition",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/by-condition/messageType",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "by-condition", "messageType"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Routes by Destination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/by-destination/SYSTEM_A",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "by-destination", "SYSTEM_A"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Route",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/1",
+              "host": ["{{base_url}}"],
+              "path": ["routes", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Messages Management",
+      "item": [
+        {
+          "name": "Create Message - High Priority Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Order from VIP Customer - Amount: $50,000\",\n  \"messageType\": \"ORDER\",\n  \"priority\": \"HIGH\",\n  \"sourceSystem\": \"SALES_SYSTEM\",\n  \"metadata\": \"{\\\"customerId\\\": 1001, \\\"amount\\\": 50000, \\\"customerType\\\": \\\"VIP\\\"}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message - Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Invoice #12345 - Total: $15,000 - Due: 2026-06-21\",\n  \"messageType\": \"INVOICE\",\n  \"priority\": \"MEDIUM\",\n  \"sourceSystem\": \"FINANCE_SYSTEM\",\n  \"metadata\": \"{\\\"invoiceAmount\\\": 15000, \\\"dueDate\\\": \\\"2026-06-21\\\", \\\"invoiceNumber\\\": \\\"INV-12345\\\"}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message - Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Payment Received - Transaction ID: TXN-2026-001 - Status: Confirmed - Amount: $15,000\",\n  \"messageType\": \"PAYMENT\",\n  \"priority\": \"LOW\",\n  \"sourceSystem\": \"PAYMENT_GATEWAY\",\n  \"metadata\": \"{\\\"transactionId\\\": \\\"TXN-2026-001\\\", \\\"status\\\": \\\"confirmed\\\", \\\"amount\\\": 15000}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message - Medium Priority Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Standard Order - Customer B - Amount: $2,500\",\n  \"messageType\": \"ORDER\",\n  \"priority\": \"MEDIUM\",\n  \"sourceSystem\": \"SALES_SYSTEM\",\n  \"metadata\": \"{\\\"customerId\\\": 1002, \\\"amount\\\": 2500}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message - Low Priority Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Low Priority Order - Customer C - Amount: $800\",\n  \"messageType\": \"ORDER\",\n  \"priority\": \"LOW\",\n  \"sourceSystem\": \"SALES_SYSTEM\",\n  \"metadata\": \"{\\\"customerId\\\": 1003, \\\"amount\\\": 800}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages",
+              "host": ["{{base_url}}"],
+              "path": ["messages"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Message by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/1",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Unprocessed Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/unprocessed",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "unprocessed"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Messages by Type (ORDER)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/by-type/ORDER",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "by-type", "ORDER"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Messages by Type (INVOICE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/by-type/INVOICE",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "by-type", "INVOICE"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Message Routing",
+      "item": [
+        {
+          "name": "Route Message 1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/1/route",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "1", "route"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Route Message 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/2/route",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "2", "route"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Route Message 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/3/route",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "3", "route"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Route Message 4",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/4/route",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "4", "route"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Route Message 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/5/route",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "5", "route"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Process All Unprocessed Messages",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/process-all",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "process-all"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Routing History",
+      "item": [
+        {
+          "name": "Get Routing History - Message 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/1/routing-history",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "1", "routing-history"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Routing History - Message 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/2/routing-history",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "2", "routing-history"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Routing History - Message 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/messages/3/routing-history",
+              "host": ["{{base_url}}"],
+              "path": ["messages", "3", "routing-history"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ]
+}

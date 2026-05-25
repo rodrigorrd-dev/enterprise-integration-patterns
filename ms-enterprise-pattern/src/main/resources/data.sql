@@ -1,0 +1,9 @@
+-- Script de inicialização do banco de dados
+-- NOTA: Os dados iniciais (rotas) são carregados automaticamente pela classe DataInitializer.java
+-- Esta classe implementa CommandLineRunner e é executada após as tabelas serem criadas pelo Hibernate
+-- 
+-- Para adicionar dados de teste, use a API REST:
+-- POST /api/messages - criar mensagens
+-- POST /api/routes - criar rotas
+--
+-- Ou chame os endpoints disponíveis em http://localhost:8080/api
